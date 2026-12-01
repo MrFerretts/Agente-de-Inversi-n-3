@@ -144,7 +144,7 @@ class Notifier:
             msg["From"]    = CONFIG["email_sender"]
             msg["To"]      = CONFIG["email_recipient"]
             msg.attach(MIMEText(body_html, "html"))
-            with smtplib.SMTP(CONFIG["smtp_server"], CONFIG["smtp_port"]) as server:
+            with smtplib.SMTP(CONFIG["smtp_server"], CONFIG["smtp_port"], timeout=10) as server:
                 server.starttls()
                 server.login(CONFIG["email_sender"], CONFIG["email_password"])
                 server.send_message(msg)
